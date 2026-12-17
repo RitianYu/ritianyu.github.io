@@ -3,6 +3,26 @@
   'use strict';
 
   document.documentElement.classList.add('js');
+  const themeToggle = document.querySelector('.theme-toggle');
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  function updateThemeButton() {
+    const label = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.title = label;
+  }
+  themeToggle.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeColor.content = dark ? '#000000' : '#ffffff';
+    updateThemeButton();
+    try {
+      localStorage.setItem('homepage-theme', root.dataset.theme);
+    } catch { /* Switching still works for this visit. */ }
+  });
+  updateThemeButton();
+  themeToggle.hidden = false;
+
   const year = document.querySelector('#copyright-year');
   if (year) year.textContent = new Date().getFullYear();
   const navLinks = Array.from(document.querySelectorAll('.main-nav a'));

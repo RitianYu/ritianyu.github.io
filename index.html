@@ -3,14 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <script>
+    // Restore the selected theme before the first paint.
+    try {
+      if (localStorage.getItem('homepage-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#000000';
+      }
+    } catch { /* Storage may be unavailable. Keep the white background. */ }
+  </script>
   <meta name="author" content="Hao Yu">
-  <meta name="description" content="Hao Yu is a master's student at Zhejiang University working on 2D/3D computer vision and physical AI. Research, selected publications, and experience.">
+  <meta name="description" content="Hao Yu is a master's student at Zhejiang University studying large multimodal models and physical agents.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hao Yu">
-  <meta property="og:description" content="Hao Yu, master's student at Zhejiang University. Research in 2D/3D computer vision and physical AI.">
+  <meta property="og:description" content="Hao Yu is a master's student at Zhejiang University studying large multimodal models and physical agents.">
   <meta property="og:image" content="https://ritianyu.github.io/images/me/yuhao.jpg">
   <meta property="og:url" content="https://ritianyu.github.io/">
   <title>Hao Yu</title>
@@ -18,8 +26,8 @@
   <link rel="icon" type="image/jpeg" href="images/me/yuhao.jpg">
   <link rel="apple-touch-icon" href="images/me/yuhao.jpg">
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=20261102m">
-  <script src="js/home.js?v=20261102m" defer></script>
+  <link rel="stylesheet" href="stylesheet.css?v=20261217b">
+  <script src="js/home.js?v=20261217b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,10 +36,20 @@
       <a class="wordmark" href="#about" aria-label="Henry, back to introduction">Henry</a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#about" aria-current="location">About</a>
+        <a href="#news">News</a>
         <a href="#publications">Research</a>
         <a href="#experience">Experience</a>
         <a href="#honors">Honors</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.7 14.5A9 9 0 0 1 9.5 3.3a9 9 0 1 0 11.2 11.2Z"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -42,11 +60,11 @@
       </div>
       <div class="portrait"><img src="images/me/yuhao.jpg" width="2995" height="3096" alt="Hao Yu" fetchpriority="high"></div>
       <div class="biography">
-        <p>I’m a second-year master student at <a href="https://www.zju.edu.cn/english/" target="_blank" rel="noopener noreferrer">Zhejiang University</a>, advised by <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Prof. Sida Peng</a> and <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Prof. Xiaowei Zhou</a>. I'm also a <strong>Tencent Project Up</strong> research intern at <a href="https://3d.hunyuan.tencent.com/" target="_blank" rel="noopener noreferrer">Tencent Hunyuan</a>, building 3D world model.</p>
-        <p>Over the past two years, I developed the <strong>InfiniDepth</strong> and <strong>InfiniSplat</strong> series, which have broad applications in robot perception 🤖, driving simulatior 🚓, and AR/VR 🥽.</p>
+        <p>I’m a second-year master’s student at <a href="https://www.zju.edu.cn/english/" target="_blank" rel="noopener noreferrer">Zhejiang University</a>, advised by <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Prof. Sida Peng</a> and <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Prof. Xiaowei Zhou</a>. I’m also a <strong>Tencent Project Up</strong> research intern at Tencent Hunyuan.</p>
+        <p>I developed the <a href="https://github.com/zju3dv/InfiniDepth" target="_blank" rel="noopener noreferrer">InfiniDepth</a> and <a href="https://github.com/zju3dv/InfiniSplat" target="_blank" rel="noopener noreferrer">InfiniSplat</a> series, with applications in robot perception 🤖, driving simulation 🚓, and AR/VR 🥽. Currently, my research interests focus on <strong>MLLMs</strong> and <strong>Physical Agents</strong>.</p>
         <p>
           I value simple but effective ideas—a philosophy captured by the Chinese saying,
-          <em>“A heavy sword needs no sharp edge; true mastery needs no ornament.”（重剑无锋，大巧不工）</em>
+          <em>“A heavy sword needs no sharp edge; true mastery needs no ornament.”<span lang="zh">（重剑无锋，大巧不工）</span></em>
         </p>
 
       </div>
@@ -58,11 +76,37 @@
       </nav>
     </section>
 
+    <section class="section" id="news" aria-labelledby="news-heading">
+      <div class="section-heading"><h2 id="news-heading">News</h2></div>
+      <ul class="news-list">
+        <li>
+          <time datetime="2026-12">Dec 2026</time>
+          <p><a href="#splatanything">SplatAnything</a> was accepted to <strong>ICLR 2027</strong>.</p>
+        </li>
+        <li>
+          <time datetime="2026-08">Aug 2026</time>
+          <p><a href="#matchanything">MatchAnything</a> was accepted to <strong>TPAMI 2026</strong>.</p>
+        </li>
+        <li>
+          <time datetime="2026-07">Jul 2026</time>
+          <p><a href="#infinisplat">InfiniSplat</a> was accepted to <strong>SIGGRAPH Asia 2026</strong> (Journal Track, ACM TOG).</p>
+        </li>
+        <li>
+          <time datetime="2026-04">Apr 2026</time>
+          <p><a href="#infinidepth">InfiniDepth</a> was named one of the Top 5 papers at <strong>China3DV 2026</strong>.</p>
+        </li>
+        <li>
+          <time datetime="2026-02">Feb 2026</time>
+          <p><a href="#infinidepth">InfiniDepth</a> was accepted to <strong>CVPR 2026</strong>.</p>
+        </li>
+      </ul>
+    </section>
+
     <section class="section" id="publications" aria-labelledby="research-heading">
       <div class="section-heading"><h2 id="research-heading">Selected Publications</h2><p class="section-aside">* Equal contribution</p></div>
       <div class="publication-list">
         
-        <article class="publication" style="--ratio: 1.777" aria-labelledby="SplatAnything-title">
+        <article class="publication" style="--ratio: 1.777" id="splatanything" aria-labelledby="SplatAnything-title">
           <div class="publication-visual">
             <div class="media-frame" data-preview>
               <video class="research-video" controls loop muted playsinline preload="metadata" poster="images/home/splatanything.webp" aria-label="SplatAnything research preview"><source src="images/pub/splatanything/demo.mp4" type="video/mp4"></video>
@@ -70,7 +114,7 @@
             </div>
           </div>
           <div class="publication-content">
-            <p class="venue">Axriv 2026</p>
+            <p class="venue">ICLR 2027</p>
             <h3 id="SplatAnything-title"><a href="https://github.com/zju3dv/SplatAnything" target="_blank" rel="noopener noreferrer"><span class="project-name">SplatAnything (InfiniSplat v3)</span><span class="paper-title"> Gaussian Spacing Normalization for Feed-Forward 3DGS across Arbitrary Scenes</span></a></h3>
             <p class="authors"><strong>Hao Yu</strong>, Zhenwei Wang, Yongzhen Hu, Yuning Gong, Junta Wu, Xiaowei Zhou, Hujun Bao, Tengfei Wang, Chunchao Guo, Sida Peng</p>
             <div class="paper-links" aria-label="SplatAnything resources"><a href="https://zju3dv.github.io/SplatAnything" target="_blank" rel="noopener noreferrer">Project</a><a href="https://arxiv.org/html/2611.08264" target="_blank" rel="noopener noreferrer">Paper</a><a href="https://github.com/zju3dv/SplatAnything" target="_blank" rel="noopener noreferrer">Code</a></div>
@@ -93,7 +137,7 @@ Feed-Forward 3DGS from Any Views</span></a></h3>
           </div>
         </article>
 
-        <article class="publication" style="--ratio: 1.538" aria-labelledby="infinisplat-title">
+        <article class="publication" style="--ratio: 1.538" id="infinisplat" aria-labelledby="infinisplat-title">
           <div class="publication-visual">
             <div class="media-frame" data-preview>
               <video class="research-video" controls loop muted playsinline preload="metadata" poster="images/home/infinisplat.webp" aria-label="InfiniSplat research preview"><source src="images/pub/infinisplat/demo.mp4" type="video/mp4"></video>
@@ -109,7 +153,7 @@ Feed-Forward 3DGS from Any Views</span></a></h3>
           </div>
         </article>
 
-        <article class="publication" style="--ratio: 1.335" aria-labelledby="infinidepth-title">
+        <article class="publication" style="--ratio: 1.335" id="infinidepth" aria-labelledby="infinidepth-title">
           <div class="publication-visual">
             <div class="media-frame" data-preview>
               <video class="research-video" controls loop muted playsinline preload="metadata" poster="images/home/infinidepth.webp" aria-label="InfiniDepth research preview"><source src="images/pub/infinidepth/demo_in_projectpage.mov" type="video/mp4"></video>
@@ -125,7 +169,7 @@ Feed-Forward 3DGS from Any Views</span></a></h3>
           </div>
         </article>
 
-        <article class="publication" style="--ratio: 2.4" aria-labelledby="matchanything-title">
+        <article class="publication" style="--ratio: 2.4" id="matchanything" aria-labelledby="matchanything-title">
           <div class="publication-visual">
             <div class="media-frame" data-preview>
               <video class="research-video" controls loop muted playsinline preload="metadata" aria-label="MatchAnything research preview"><source src="https://zju3dv.github.io/MatchAnything/img/teaser_v0.mov" type="video/mp4"></video>
