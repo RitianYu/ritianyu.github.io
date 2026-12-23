@@ -172,7 +172,6 @@ h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-h
 
 .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 24px; padding: 20px 0 32px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .back-to-top { display: inline-flex; align-items: center; min-height: 44px; }
-.statcounter { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 
 /* Restrained reveal; content stays visible without JavaScript. */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
@@ -235,7 +234,7 @@ h2 { font-family: var(--font-display); font-size: 28px; font-weight: 600; line-h
   :root, :root[data-theme="dark"] { color-scheme: light; --bg: #fff; --ink: #111; --body: #333; --muted: #555; --link: #111; }
   body { font-size: 10pt; }
   .page-shell { width: 100%; }
-  .site-header, .skip-link, .preview-toggle, .back-to-top, .statcounter, .profile-links { display: none !important; }
+  .site-header, .skip-link, .preview-toggle, .back-to-top, .profile-links { display: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .intro { padding-top: 0; }
   .publication, .timeline-item, .honor-row { break-inside: avoid; }

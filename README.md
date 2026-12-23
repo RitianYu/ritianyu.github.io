@@ -28,7 +28,7 @@ Google Scholar 原先是 `YOUR_ID` 占位地址，因此没有显示无效按钮
 
 三个工作均使用原站视频：InfiniSplat 为 `images/pub/infinisplat/demo.mp4`，InfiniDepth 为 `images/pub/infinidepth/demo_in_projectpage.mov`。MatchAnything 在仓库中没有本地视频文件，沿用原首页的 `https://zju3dv.github.io/MatchAnything/img/teaser_v0.mov`，其播放依赖项目站可访问性。本次未能从当前网络下载此远程视频。原先绘制的概念图不再被首页使用。
 
-简介、成果、作者顺序、会议年份和 star 数沿用原站资料；本次是设计重构，未重新核验学术状态和动态计数。简介改为不含年级的 “master’s student”，避免自动过期。保留原有 Statcounter 账号。
+简介、成果、作者顺序、会议年份和 star 数沿用原站资料；本次是设计重构，未重新核验学术状态和动态计数。简介改为不含年级的 “master’s student”，避免自动过期。
 
 ## 部署与备份
 
